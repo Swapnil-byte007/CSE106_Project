@@ -1,0 +1,98 @@
+Student ID: 2026-2-60-475 (Swapnil Roy) - CSE106 Project
+
+== GCD tests ==
+GCD(48, 18)              expected: 6                   got: 6                   PASS
+GCD(0, 25)               expected: 25                  got: 25                  PASS
+GCD(10^18, 10^18-10)     expected: 10                  got: 10                  PASS
+GCD(0, 0)                expected: 0                   got: 0                   PASS
+
+== isPrime tests ==
+isPrime(0)               expected: false               got: false               PASS
+isPrime(1)               expected: false               got: false               PASS
+isPrime(97)              expected: true                got: true                PASS
+isPrime(91)              expected: false               got: false               PASS
+isPrime(999999999989)    expected: true                got: true                PASS
+isPrime(-7)              expected: false               got: false               PASS
+
+== nPr tests ==
+nPr(5, 0)                expected: 1                   got: 1                   PASS
+nPr(10, 3)               expected: 720                 got: 720                 PASS
+nPr(20, 20)              expected: 2432902008176640000 got: 2432902008176640000 PASS
+nPr(-1, 2) [invalid]     expected: -1                  got: -1                  PASS
+nPr(21, 2) [n > 20]      expected: -1                  got: -1                  PASS
+nPr(3, 5) [r > n]        expected: 0                   got: 0                   PASS
+
+== nCr tests ==
+nCr(7, 0)                expected: 1                   got: 1                   PASS
+nCr(10, 10)              expected: 1                   got: 1                   PASS
+nCr(10, 3)               expected: 120                 got: 120                 PASS
+nCr(60, 30)              expected: 118264581564861424  got: 118264581564861424  PASS
+nCr(61, 2) [n > 60]      expected: -1                  got: -1                  PASS
+nCr(5, 7) [r > n]        expected: 0                   got: 0                   PASS
+
+== Test 1: createGraph(5, 4) ==
+Edge 0: 4 - 3
+Edge 1: 1 - 0
+Edge 2: 4 - 0
+Edge 3: 0 - 2
+
+== Test 2: createAdjacencyMatrix(5, 6, 0) ==
+-- Run 1: adjacency matrix --
+0 0 1 1 0 
+0 0 1 1 0 
+1 1 0 0 1 
+1 1 0 0 1 
+0 0 1 1 0 
+Node 0: degree = 2
+Node 1: degree = 2
+Node 2: degree = 3
+Node 3: degree = 3
+Node 4: degree = 2
+Check: sum(degree) = 12, 2E = 12 -> PASS
+-- Run 2: adjacency matrix --
+0 1 1 1 0 
+1 0 0 0 1 
+1 0 0 1 0 
+1 0 1 0 1 
+0 1 0 1 0 
+Node 0: degree = 3
+Node 1: degree = 2
+Node 2: degree = 2
+Node 3: degree = 3
+Node 4: degree = 2
+Check: sum(degree) = 12, 2E = 12 -> PASS
+Run 1 and Run 2 graphs are DIFFERENT
+
+== Test 3: createAdjacencyMatrix(5, 6, 1) ==
+-- Run 1: adjacency matrix --
+0 0 0 1 1 
+0 0 0 0 1 
+1 0 0 0 0 
+0 0 0 0 1 
+0 0 0 1 0 
+Node 0: in-degree = 1, out-degree = 2
+Node 1: in-degree = 0, out-degree = 1
+Node 2: in-degree = 0, out-degree = 1
+Node 3: in-degree = 2, out-degree = 1
+Node 4: in-degree = 3, out-degree = 1
+Check: sum(in) = 6, sum(out) = 6, E = 6 -> PASS
+-- Run 2: adjacency matrix --
+0 0 1 1 0 
+0 0 1 1 0 
+0 0 0 0 1 
+0 0 1 0 0 
+0 0 0 0 0 
+Node 0: in-degree = 0, out-degree = 2
+Node 1: in-degree = 0, out-degree = 2
+Node 2: in-degree = 3, out-degree = 1
+Node 3: in-degree = 2, out-degree = 1
+Node 4: in-degree = 1, out-degree = 0
+Check: sum(in) = 6, sum(out) = 6, E = 6 -> PASS
+Run 1 and Run 2 graphs are DIFFERENT
+
+== Test 4: invalid calls ==
+createGraph(5, 11)           -> NULL (PASS)
+createAdjacencyMatrix(5,21,1) -> NULL (PASS)
+createAdjacencyMatrix(0,0,0)  -> NULL (PASS)
+printDegree(5, NULL, 0):
+Error: printDegree got invalid input (N, matrix or Directed).
