@@ -1,0 +1,7 @@
+cse106_test
+stress_test
+*.o
+*.exe
+*.out
+.vscode/
+__pycache__/
